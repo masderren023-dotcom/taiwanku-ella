@@ -45,7 +45,7 @@ module.exports = async (req,res)=>{
         const teks=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
         if(teks){res.status(200).json({balasan:String(teks).trim(),model});return;}
       }
-      lastErr="HTTP "+r.status;
+      lastErr="HTTP "+r.status+" "+JSON.stringify(data).slice(0,300);
       if(r.status===401||r.status===403) break;
     }catch(e){lastErr=String(e&&e.message||e);}
   }
