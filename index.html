@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaiwanKu untuk Ella — Belajar Bahasa Taiwan untuk TKI</title>
+<meta name="description" content="Belajar Mandarin Taiwan untuk TKI dari nol: frasa pabrik, majikan, gaji, jaga lansia, darurat, plus Hokkien dasar. Gratis, tanpa daftar.">
+<style>
+:root{--merah:#d62828;--merah2:#b51f1f;--hijau:#0e7c61;--krem:#fff8ec;--ink:#22252b;--mut:#5c6470;--garis:#ead9bd;--kartu:#fff;--biru:#14509e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--krem);color:var(--ink);font-size:18px;line-height:1.5}
+header{background:linear-gradient(135deg,var(--merah),#8f1414);color:#fff;padding:26px 18px 20px;text-align:center}
+header .kecil{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.9}
+header h1{margin:4px 0 2px;font-size:34px;line-height:1.15}
+header p{margin:6px auto 0;max-width:560px;font-size:17px;opacity:.96}
+header .untuk{display:inline-block;margin-top:12px;background:#fff;color:var(--merah2);font-weight:700;border-radius:999px;padding:6px 16px;font-size:16px}
+nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid var(--garis);display:flex;overflow-x:auto;gap:4px;padding:8px}
+nav button{flex:1 0 auto;border:0;background:transparent;font-size:17px;font-weight:700;padding:12px 14px;border-radius:12px;color:var(--mut);cursor:pointer}
+nav button.aktif{background:var(--merah);color:#fff}
+main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
+section{display:none}section.tampil{display:block}
+h2{font-size:26px;margin:14px 0 8px}h3{font-size:21px;margin:18px 0 6px}
+.sub{color:var(--mut);margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.jalur{background:var(--kartu);border:2px solid var(--garis);border-radius:18px;padding:18px;text-align:left;cursor:pointer;font-size:18px;width:100%}
+.jalur b{font-size:21px;display:block}.jalur span{color:var(--mut);font-size:16px}
+.jalur:hover,.jalur.pilih{border-color:var(--hijau);box-shadow:0 3px 12px rgba(14,124,97,.15)}
+.bab{background:var(--kartu);border:2px solid var(--garis);border-radius:18px;margin:12px 0;overflow:hidden}
+.bab.sorot{border-color:var(--hijau)}
+.bab>button{width:100%;text-align:left;background:none;border:0;padding:16px;font-size:19px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bab .isi{display:none;padding:0 14px 14px}.bab.buka .isi{display:block}
+.cek{font-size:15px;color:var(--hijau);font-weight:700;white-space:nowrap}
+.frasa{border-top:1px solid #f0e4cc;padding:14px 2px}
+.frasa .arti{font-weight:700;font-size:19px}
+.frasa .han{font-size:30px;line-height:1.35;margin:2px 0}
+.frasa .pin{color:var(--biru);font-weight:600}
+.frasa .baca{color:var(--mut);font-size:16px}
+.aksi{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.aksi button,.besar{border:0;border-radius:12px;padding:12px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.dengar{background:var(--hijau);color:#fff}.simpan{background:#f3e7cf;color:var(--ink)}
+.simpan.ya{background:#ffd97a}
+.selesai{width:100%;background:var(--merah);color:#fff;margin-top:12px}
+.selesai.ya{background:var(--hijau)}
+input.cari{width:100%;font-size:19px;padding:15px;border:2px solid var(--garis);border-radius:14px;background:#fff}
+.darurat{background:#fff;border:3px solid var(--merah);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.darurat .arti{font-weight:700;color:var(--merah2);font-size:19px}
+.darurat .han{font-size:38px;line-height:1.4}
+.darurat .pin{color:var(--biru);font-weight:600}
+.kartu{background:#fff;border:2px solid var(--garis);border-radius:20px;padding:26px 18px;text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.kartu .depan{font-size:26px;font-weight:700}
+.kartu .han{font-size:36px}.kartu .pin{color:var(--biru);font-weight:600}
+.baris{display:flex;gap:10px;margin-top:12px}.baris button{flex:1}
+.utama{background:var(--merah);color:#fff}.kedua{background:#f3e7cf;color:var(--ink)}
+.pilihan{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:14px;padding:16px;font-size:19px;margin:10px 0;cursor:pointer}
+.pilihan.benar{border-color:var(--hijau);background:#e6f5f0}
+.pilihan.salah{border-color:var(--merah);background:#fdecec}
+.progres{background:#fff;border:2px solid var(--garis);border-radius:18px;padding:16px;margin:12px 0}
+.batang{height:16px;background:#f0e4cc;border-radius:999px;overflow:hidden}
+.batang i{display:block;height:100%;background:var(--hijau);width:0;transition:width .3s}
+footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
+.catatan{background:#fff3d6;border:2px solid #f0d48a;border-radius:14px;padding:14px;font-size:16px}
+.semangat{background:linear-gradient(135deg,#fff,#fff3d6);border:2px solid #f0d48a;border-radius:18px;padding:18px;margin:12px 0}
+.semangat h3{margin:0 0 8px;color:var(--merah2)}
+.semangat p{margin:0 0 8px}.semangat .dari{font-weight:700;color:var(--hijau);margin:0}
+.dengar:disabled{opacity:.65}
+</style>
+</head>
+<body>
+<header>
+<div class="kecil">Belajar Bahasa Taiwan untuk TKI</div>
+<h1>TaiwanKu</h1>
+<p>Mandarin Taiwan untuk kerja, dari nol sampai bisa bicara dengan majikan. Pelan-pelan saja, satu frasa sehari juga kemajuan.</p>
+<div class="untuk">Dibuat khusus untuk Ella</div>
+</header>
+<nav id="nav">
+<button data-t="beranda" class="aktif">Beranda</button>
+<button data-t="belajar">Belajar</button>
+<button data-t="kamus">Kamus</button>
+<button data-t="darurat">Darurat</button>
+<button data-t="hafalan">Hafalan</button>
+<button data-t="kuis">Kuis</button>
+</nav>
+<main>
+<section id="beranda" class="tampil">
+<h2>Halo, Ella</h2>
+<div class="semangat">
+<h3>Untuk Ella, istriku tersayang</h3>
+<p>Belajar pelan-pelan saja, tidak usah takut salah. Satu kata hari ini, satu kalimat besok, lama-lama kamu pasti bisa. Aku bangga sama kamu dan selalu mendukungmu.</p>
+<p>Semangat ya, Ella.</p>
+<p class="dari">— Darren</p>
+</div>
+<p class="sub">Pilih jalur belajarmu. Bab yang penting buat jalur itu akan ditandai hijau di menu Belajar.</p>
+<div class="grid" id="jalur"></div>
+<div class="progres">
+<b>Progres belajarmu</b>
+<p class="sub" id="progresTeks" style="margin:4px 0 10px"></p>
+<div class="batang"><i id="progresBar"></i></div>
+</div>
+<h3>Cara pakai</h3>
+<p>1. Buka menu <b>Belajar</b>, pilih satu bab.<br>
+2. Tekan <b>Dengarkan</b> untuk dengar pengucapan Mandarin Taiwan.<br>
+3. Tekan <b>Simpan</b> untuk frasa yang mau dihafal, lalu ulangi di menu <b>Hafalan</b>.<br>
+4. Kalau keadaan mendesak, buka menu <b>Darurat</b> dan tunjukkan tulisan besarnya ke orang Taiwan.</p>
+<p class="catatan">Tulisan <b>“dibaca kira-kira”</b> hanya bantuan awal supaya berani bicara. Pengucapan yang benar dengarkan dari tombol Dengarkan, karena nada Mandarin mengubah arti kata.</p>
+<button class="besar utama" style="width:100%" onclick="pindah('belajar')">Mulai Belajar</button>
+</section>
+
+<section id="belajar">
+<h2>10 Bab Pelajaran</h2>
+<p class="sub">Tekan judul bab untuk membuka frasanya. Tandai selesai kalau sudah dibaca dan didengarkan.</p>
+<div id="daftarBab"></div>
+</section>
+
+<section id="kamus">
+<h2>Kamus Cepat</h2>
+<p class="sub">Cari kata Indonesia, misalnya: gaji, sakit, lembur, majikan, obat.</p>
+<input class="cari" id="cari" type="search" placeholder="Ketik kata yang dicari...">
+<div id="hasilCari"></div>
+</section>
+
+<section id="darurat">
+<h2>Kalimat Darurat</h2>
+<p class="sub">Tunjukkan tulisan besar ini ke majikan atau orang Taiwan di dekatmu.</p>
+<div id="daftarDarurat"></div>
+</section>
+
+<section id="hafalan">
+<h2>Kartu Hafalan</h2>
+<p class="sub" id="hafalanInfo"></p>
+<div class="kartu" id="kartu"></div>
+<div class="baris">
+<button class="besar kedua" onclick="balikKartu()">Lihat Jawaban</button>
+<button class="besar utama" onclick="kartuBerikut()">Berikutnya</button>
+</div>
+</section>
+
+<section id="kuis">
+<h2>Kuis Pendek</h2>
+<p class="sub" id="skor"></p>
+<div id="soal"></div>
+</section>
+</main>
+<footer>TaiwanKu untuk Ella — gratis, tanpa daftar, tanpa iklan.<br>Progres tersimpan di HP ini saja.</footer>
+
+<script>
+// [arti, aksara tradisional, pinyin, dibaca kira-kira]
+var BAB=[
+{judul:"1. Perkenalan dan Sapaan",frasa:[
+["Halo","你好","Nǐ hǎo","ni hao"],
+["Selamat pagi","早安","Zǎo ān","cao an"],
+["Terima kasih","謝謝","Xièxie","sie-sie"],
+["Maaf / permisi","不好意思","Bù hǎoyìsi","pu hao-i-se"],
+["Nama saya Ella","我叫 Ella","Wǒ jiào Ella","wo ciao Ella"],
+["Saya dari Indonesia","我來自印尼","Wǒ láizì Yìnní","wo lai-ce in-ni"],
+["Saya belum bisa bahasa Mandarin","我還不會說中文","Wǒ hái bú huì shuō Zhōngwén","wo hai pu huei suo cong-wen"],
+["Tolong bicara pelan-pelan","請說慢一點","Qǐng shuō màn yìdiǎn","ching suo man i-tien"]]},
+{judul:"2. Angka, Jam, dan Uang",frasa:[
+["Satu, dua, tiga","一、二、三","Yī, èr, sān","i, er, san"],
+["Berapa harganya?","多少錢？","Duōshǎo qián?","tuo-sao chien"],
+["Terlalu mahal","太貴了","Tài guì le","thai kuei le"],
+["Jam berapa sekarang?","現在幾點？","Xiànzài jǐ diǎn?","sien-cai ci tien"],
+["Besok jam delapan","明天八點","Míngtiān bā diǎn","ming-thien pa tien"],
+["Seratus dolar Taiwan","一百塊","Yìbǎi kuài","i-pai khuai"],
+["Saya mau bayar","我要付錢","Wǒ yào fù qián","wo yao fu chien"],
+["Boleh lebih murah?","可以便宜一點嗎？","Kěyǐ piányí yìdiǎn ma?","khe-i phien-i i-tien ma"]]},
+{judul:"3. Di Pabrik dan Perintah Kerja",frasa:[
+["Saya mengerti","我懂了","Wǒ dǒng le","wo tong le"],
+["Saya tidak mengerti","我不懂","Wǒ bù dǒng","wo pu tong"],
+["Tolong ajari saya sekali lagi","請再教我一次","Qǐng zài jiāo wǒ yí cì","ching cai ciao wo i che"],
+["Mesin ini rusak","這台機器壞了","Zhè tái jīqì huài le","ce thai ci-chi huai le"],
+["Hati-hati, berbahaya","小心，危險","Xiǎoxīn, wéixiǎn","siao-sin, wei-sien"],
+["Sudah selesai","做完了","Zuò wán le","cuo wan le"],
+["Belum selesai","還沒做完","Hái méi zuò wán","hai mei cuo wan"],
+["Istirahat berapa menit?","休息幾分鐘？","Xiūxí jǐ fēnzhōng?","siu-si ci fen-cong"]]},
+{judul:"4. Bicara dengan Majikan",frasa:[
+["Bos, boleh saya bertanya?","老闆，我可以問一下嗎？","Lǎobǎn, wǒ kěyǐ wèn yíxià ma?","lao-pan, wo khe-i wen i-sia ma"],
+["Baik, saya kerjakan sekarang","好，我現在做","Hǎo, wǒ xiànzài zuò","hao, wo sien-cai cuo"],
+["Tolong tulis di kertas","請寫在紙上","Qǐng xiě zài zhǐ shàng","ching sie cai ce sang"],
+["Saya butuh bantuan","我需要幫忙","Wǒ xūyào bāngmáng","wo si-yao pang-mang"],
+["Kapan saya mulai kerja?","我什麼時候開始工作？","Wǒ shénme shíhòu kāishǐ gōngzuò?","wo sen-me se-hou khai-se kong-cuo"],
+["Saya sudah capek","我累了","Wǒ lèi le","wo lei le"],
+["Boleh saya istirahat sebentar?","我可以休息一下嗎？","Wǒ kěyǐ xiūxí yíxià ma?","wo khe-i siu-si i-sia ma"],
+["Terima kasih atas bantuannya","謝謝你的幫忙","Xièxie nǐ de bāngmáng","sie-sie ni te pang-mang"]]},
+{judul:"5. Gaji, Lembur, Cuti, Sakit",frasa:[
+["Kapan gaji dibayar?","什麼時候發薪水？","Shénme shíhòu fā xīnshuǐ?","sen-me se-hou fa sin-suei"],
+["Hari ini lembur sampai jam berapa?","今天加班到幾點？","Jīntiān jiābān dào jǐ diǎn?","cin-thien cia-pan tao ci tien"],
+["Saya mau izin sakit hari ini","我今天要請病假","Wǒ jīntiān yào qǐng bìngjià","wo cin-thien yao ching ping-cia"],
+["Saya mau cuti pulang ke Indonesia","我想請假回印尼","Wǒ xiǎng qǐngjià huí Yìnní","wo siang ching-cia huei in-ni"],
+["Gaji saya kurang","我的薪水不夠","Wǒ de xīnshuǐ bú gòu","wo te sin-suei pu kou"],
+["Tolong beri saya slip gaji","請給我薪資單","Qǐng gěi wǒ xīnzī dān","ching kei wo sin-ce tan"],
+["Hari libur saya hari apa?","我哪一天放假？","Wǒ nǎ yì tiān fàngjià?","wo na i thien fang-cia"],
+["Saya mau kirim uang ke keluarga","我要匯錢給家人","Wǒ yào huì qián gěi jiārén","wo yao huei chien kei cia-ren"]]},
+{judul:"6. Di Rumah dan Dapur",frasa:[
+["Saya masak sekarang","我現在煮飯","Wǒ xiànzài zhǔ fàn","wo sien-cai cu fan"],
+["Mau makan apa hari ini?","今天想吃什麼？","Jīntiān xiǎng chī shénme?","cin-thien siang che sen-me"],
+["Sudah makan belum?","吃飯了嗎？","Chī fàn le ma?","che fan le ma"],
+["Saya bersihkan kamar mandi","我打掃浴室","Wǒ dǎsǎo yùshì","wo ta-sao yi-se"],
+["Baju sudah dicuci","衣服洗好了","Yīfú xǐ hǎo le","i-fu si hao le"],
+["Sampah dibuang di mana?","垃圾丟在哪裡？","Lèsè diū zài nǎlǐ?","le-se tiu cai na-li"],
+["Air panas tidak ada","沒有熱水","Méiyǒu rè shuǐ","mei-yo re suei"],
+["Saya mau mandi dulu","我先去洗澡","Wǒ xiān qù xǐzǎo","wo sien chi si-cao"]]},
+{judul:"7. Jaga Lansia dan Obat",frasa:[
+["Kakek/Nenek, hati-hati ya","阿公/阿嬤，小心一點","Āgōng/Āmà, xiǎoxīn yìdiǎn","a-kong/a-ma, siao-sin i-tien"],
+["Sudah minum obat belum?","吃藥了嗎？","Chī yào le ma?","che yao le ma"],
+["Obatnya diminum sesudah makan","飯後吃藥","Fàn hòu chī yào","fan hou che yao"],
+["Mau ke kamar mandi?","要去廁所嗎？","Yào qù cèsuǒ ma?","yao chi che-suo ma"],
+["Badannya sakit di mana?","哪裡不舒服？","Nǎlǐ bù shūfú?","na-li pu su-fu"],
+["Pelan-pelan saja jalannya","慢慢走","Mànman zǒu","man-man cou"],
+["Saya bantu berdiri","我扶你起來","Wǒ fú nǐ qǐlái","wo fu ni chi-lai"],
+["Mau minum air?","要喝水嗎？","Yào hē shuǐ ma?","yao he suei ma"]]},
+{judul:"8. Belanja dan Transportasi",frasa:[
+["Saya mau beli ini","我要買這個","Wǒ yào mǎi zhège","wo yao mai ce-ke"],
+["Di mana stasiun kereta?","火車站在哪裡？","Huǒchē zhàn zài nǎlǐ?","huo-che can cai na-li"],
+["Saya mau ke Taipei","我要去台北","Wǒ yào qù Táiběi","wo yao chi thai-pei"],
+["Berhenti di sini, terima kasih","在這裡停，謝謝","Zài zhèlǐ tíng, xièxie","cai ce-li thing, sie-sie"],
+["Saya tersesat","我迷路了","Wǒ mílù le","wo mi-lu le"],
+["Tolong panggilkan taksi","請幫我叫計程車","Qǐng bāng wǒ jiào jìchéngchē","ching pang wo ciao ci-cheng-che"],
+["Kartu EasyCard saya habis","我的悠遊卡沒錢了","Wǒ de Yōuyóukǎ méi qián le","wo te you-you-kha mei chien le"],
+["Jalan ini ke mana?","這條路去哪裡？","Zhè tiáo lù qù nǎlǐ?","ce thiao lu chi na-li"]]},
+{judul:"9. Rumah Sakit dan Darurat",frasa:[
+["Tolong panggil ambulans","請叫救護車","Qǐng jiào jiùhùchē","ching ciao ciu-hu-che"],
+["Saya sakit, badan saya demam","我生病了，我發燒","Wǒ shēngbìng le, wǒ fāshāo","wo seng-ping le, wo fa-sao"],
+["Perut saya sakit","我肚子痛","Wǒ dùzi tòng","wo tu-ce thong"],
+["Saya jatuh dan terluka","我跌倒受傷了","Wǒ diédǎo shòushāng le","wo tie-tao sou-sang le"],
+["Saya alergi obat","我對藥物過敏","Wǒ duì yàowù guòmǐn","wo tuei yao-wu kuo-min"],
+["Tolong hubungi majikan saya","請聯絡我的老闆","Qǐng liánluò wǒ de lǎobǎn","ching lien-luo wo te lao-pan"],
+["Saya butuh dokter","我需要醫生","Wǒ xūyào yīshēng","wo si-yao i-seng"],
+["Ini keadaan darurat","這是緊急狀況","Zhè shì jǐnjí zhuàngkuàng","ce se cin-ci cuang-khuang"]]},
+{judul:"10. Hokkien Taiwan Dasar",hokkien:true,frasa:[
+["Halo (Hokkien)","你好","Lí hó","li ho"],
+["Terima kasih (Hokkien)","多謝","To-siā","to-sia"],
+["Sudah makan belum? (Hokkien)","食飽未？","Tsia̍h-pá buē?","cia-pa bue"],
+["Pelan-pelan saja (Hokkien)","慢慢來","Bān-bān lâi","ban-ban lai"],
+["Hati-hati (Hokkien)","細膩","Sè-jī","se-ji"],
+["Mau minum air? (Hokkien)","欲啉水無？","Beh lim tsuí bô?","be lim cui bo"],
+["Sudah minum obat? (Hokkien)","食藥仔未？","Tsia̍h io̍h-á buē?","cia yo-a bue"],
+["Saya tidak mengerti (Hokkien)","我聽無","Guá thiann bô","gua thia bo"]]}
+];
+var JALUR=[
+{nama:"Kerja Pabrik",ket:"Bab 1, 2, 3, 4, 5 paling penting",bab:[0,1,2,3,4]},
+{nama:"Jaga Lansia",ket:"Bab 1, 6, 7, 9, 10 paling penting",bab:[0,5,6,8,9]},
+{nama:"Rumah Tangga",ket:"Bab 1, 2, 4, 6, 8 paling penting",bab:[0,1,3,5,7]},
+{nama:"Baru Berangkat",ket:"Mulai bab 1, 2, 8, 9 dulu",bab:[0,1,7,8]}];
+var DARURAT=[8,0,3,6]; // indeks frasa bab 9
+var simpan=JSON.parse(localStorage.getItem("taiwanku-simpan")||"[]");
+var selesai=JSON.parse(localStorage.getItem("taiwanku-selesai")||"[]");
+var jalurPilih=JSON.parse(localStorage.getItem("taiwanku-jalur")||"null");
+function el(id){return document.getElementById(id)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function kunci(b,f){return b+"-"+f}
+var audioAktif=null;
+function bicaraCadangan(teks){
+ if(!("speechSynthesis" in window))return false;
+ speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(teks);
+ u.lang="zh-TW";u.rate=.8;
+ var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("zh")===0});
+ if(v.length)u.voice=v[0];
+ speechSynthesis.speak(u);
+ return true;
+}
+function bicara(b,f,btn){
+ var teks=BAB[b].frasa[f][1];
+ var label=btn?btn.textContent:"Dengarkan";
+ if(audioAktif){audioAktif.pause();audioAktif=null}
+ if(btn){btn.disabled=true;btn.textContent="Memutar..."}
+ var a=new Audio("audio/b"+(b+1)+"-f"+(f+1)+".mp3");
+ audioAktif=a;
+ function selesai(){if(btn){btn.disabled=false;btn.textContent=label}if(audioAktif===a)audioAktif=null}
+ a.onended=selesai;
+ a.onerror=function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")};
+ var janji=a.play();
+ if(janji&&janji.catch)janji.catch(function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")});
+}
+function frasaHTML(b,f){
+ var x=BAB[b].frasa[f],k=kunci(b,f),ya=simpan.indexOf(k)>=0;
+ var tombolSuara=BAB[b].hokkien?"":"<button class='dengar' onclick='bicara("+b+","+f+",this)'>Dengarkan</button>";
+ return "<div class='frasa'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div>"+
+ "<div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div>"+
+ "<div class='aksi'>"+tombolSuara+"<button class='simpan"+(ya?" ya":"")+"' onclick=\"toggleSimpan('"+k+"',this)\">"+(ya?"Tersimpan":"Simpan")+"</button></div></div>";
+}
+function toggleSimpan(k,btn){
+ var i=simpan.indexOf(k);
+ if(i>=0)simpan.splice(i,1);else simpan.push(k);
+ localStorage.setItem("taiwanku-simpan",JSON.stringify(simpan));
+ btn.className="simpan"+(i<0?" ya":"");btn.textContent=i<0?"Tersimpan":"Simpan";
+ siapHafalan();
+}
+function renderJalur(){
+ el("jalur").innerHTML=JALUR.map(function(j,i){
+  return "<button class='jalur"+(jalurPilih===i?" pilih":"")+"' onclick='pilihJalur("+i+")'><b>"+j.nama+"</b><span>"+j.ket+"</span></button>";
+ }).join("");
+}
+function pilihJalur(i){
+ jalurPilih=i;localStorage.setItem("taiwanku-jalur",JSON.stringify(i));
+ renderJalur();renderBab();pindah("belajar");
+}
+function renderBab(){
+ var sorot=jalurPilih===null?[]:JALUR[jalurPilih].bab;
+ el("daftarBab").innerHTML=BAB.map(function(bab,b){
+  var isi=bab.frasa.map(function(_,f){return frasaHTML(b,f)}).join("");
+  var done=selesai.indexOf(b)>=0;
+  return "<div class='bab"+(sorot.indexOf(b)>=0?" sorot":"")+"' id='bab"+b+"'>"+
+  "<button onclick=\"el('bab"+b+"').classList.toggle('buka')\"><span>"+bab.judul+(sorot.indexOf(b)>=0?" ★":"")+"</span><span class='cek'>"+(done?"Selesai ✓":"")+"</span></button>"+
+  "<div class='isi'>"+isi+
+  "<button class='besar selesai"+(done?" ya":"")+"' onclick='toggleSelesai("+b+")'>"+(done?"Sudah selesai ✓ (tekan untuk batal)":"Tandai bab ini selesai")+"</button></div></div>";
+ }).join("");
+ renderProgres();
+}
+function toggleSelesai(b){
+ var i=selesai.indexOf(b);
+ if(i>=0)selesai.splice(i,1);else selesai.push(b);
+ localStorage.setItem("taiwanku-selesai",JSON.stringify(selesai));
+ renderBab();el("bab"+b).classList.add("buka");
+}
+function renderProgres(){
+ el("progresTeks").textContent=selesai.length+" dari 10 bab selesai. "+simpan.length+" frasa tersimpan untuk dihafal.";
+ el("progresBar").style.width=(selesai.length*10)+"%";
+}
+function cari(){
+ var q=el("cari").value.trim().toLowerCase(),out=[];
+ if(q.length<2){el("hasilCari").innerHTML="<p class='sub'>Ketik minimal 2 huruf.</p>";return}
+ BAB.forEach(function(bab,b){bab.frasa.forEach(function(x,f){
+  if((x[0]+" "+x[1]+" "+x[2]).toLowerCase().indexOf(q)>=0)out.push(frasaHTML(b,f));
+ })});
+ el("hasilCari").innerHTML=out.length?out.join(""):"<p>Tidak ketemu. Coba kata lain, misalnya: sakit, gaji, makan, obat.</p>";
+}
+el("cari").addEventListener("input",cari);
+function renderDarurat(){
+ el("daftarDarurat").innerHTML=DARURAT.map(function(f){
+  var x=BAB[8].frasa[f];
+  return "<div class='darurat'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div><div class='pin'>"+esc(x[2])+"</div>"+
+  "<div class='aksi' style='justify-content:center'><button class='dengar' onclick='bicara(8,"+f+",this)'>Dengarkan</button></div></div>";
+ }).join("");
+}
+var kartuList=[],kartuI=0,kartuBalik=false;
+function siapHafalan(){
+ kartuList=simpan.length?simpan.slice():BAB.flatMap(function(bab,b){return bab.frasa.map(function(_,f){return kunci(b,f)})});
+ kartuI=0;kartuBalik=false;renderKartu();
+}
+function renderKartu(){
+ if(!kartuList.length){el("kartu").innerHTML="Belum ada kartu.";return}
+ var p=kartuList[kartuI].split("-"),x=BAB[+p[0]].frasa[+p[1]];
+ el("hafalanInfo").textContent=(simpan.length?"Dari frasa yang kamu simpan. ":"Belum ada simpanan, jadi semua frasa dipakai. ")+"Kartu "+(kartuI+1)+" dari "+kartuList.length+".";
+ el("kartu").innerHTML=kartuBalik
+  ?"<div class='depan'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div><div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div>"
+  :"<div class='depan'>"+esc(x[0])+"</div><div class='baca'>Coba ucapkan dalam bahasa Taiwan, lalu tekan Lihat Jawaban.</div>";
+}
+function balikKartu(){kartuBalik=true;renderKartu()}
+function kartuBerikut(){kartuI=(kartuI+1)%kartuList.length;kartuBalik=false;renderKartu()}
+var skorBenar=0,skorTotal=0,jawabanBenar="";
+function soalBaru(){
+ var semua=BAB.slice(0,9).flatMap(function(bab){return bab.frasa});
+ var benar=semua[Math.floor(Math.random()*semua.length)];
+ var opsi=[benar];
+ while(opsi.length<4){var c=semua[Math.floor(Math.random()*semua.length)];if(opsi.indexOf(c)<0)opsi.push(c)}
+ opsi.sort(function(){return Math.random()-.5});
+ jawabanBenar=benar[0];
+ el("skor").textContent="Skor: "+skorBenar+" benar dari "+skorTotal+" soal.";
+ el("soal").innerHTML="<div class='kartu'><div class='baca'>Apa arti kalimat ini?</div><div class='han'>"+esc(benar[1])+"</div><div class='pin'>"+esc(benar[2])+"</div></div>"+
+ opsi.map(function(o){return "<button class='pilihan' onclick=\"jawab(this,'"+o[0].replace(/'/g,"\\'")+"')\">"+esc(o[0])+"</button>"}).join("");
+}
+function jawab(btn,pilih){
+ skorTotal++;
+ var benar=pilih===jawabanBenar;
+ if(benar)skorBenar++;
+ btn.className="pilihan "+(benar?"benar":"salah");
+ el("skor").textContent="Skor: "+skorBenar+" benar dari "+skorTotal+" soal. "+(benar?"Betul, bagus!":"Belum tepat, jawaban benar: "+jawabanBenar);
+ setTimeout(soalBaru,1800);
+}
+function pindah(id){
+ document.querySelectorAll("section").forEach(function(s){s.classList.toggle("tampil",s.id===id)});
+ document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("aktif",b.dataset.t===id)});
+ window.scrollTo(0,0);
+ if(id==="hafalan")siapHafalan();
+}
+document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){pindah(b.dataset.t)}});
+renderJalur();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+</script>
+</body>
+</html>
