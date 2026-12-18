@@ -6,7 +6,7 @@
 <title>Dibuat khusus untuk Ella — Belajar Bahasa Taiwan</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Web belajar bahasa Taiwan pribadi untuk Ella: naskah perkenalan diri, frasa kerja, darurat, plus Hokkien dasar.">
-<meta name="theme-color" content="#d62828">
+<meta name="theme-color" content="#2a7f76">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ella">
@@ -15,10 +15,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <style>
-:root{--merah:#d62828;--merah2:#b51f1f;--hijau:#0e7c61;--krem:#fff8ec;--ink:#22252b;--mut:#5c6470;--garis:#ead9bd;--kartu:#fff;--biru:#14509e}
+:root{--merah:#2a7f76;--merah2:#1f665e;--hijau:#4c956c;--krem:#f2f7f1;--ink:#22312e;--mut:#5d7268;--garis:#d5e5d8;--kartu:#ffffff;--biru:#3a7ca5}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--krem);color:var(--ink);font-size:18px;line-height:1.5}
-header{background:linear-gradient(135deg,var(--merah),#8f1414);color:#fff;padding:26px 18px 20px;text-align:center}
+header{background:linear-gradient(135deg,#3d9a8c,#1f665e);color:#fff;padding:26px 18px 20px;text-align:center}
 header .kecil{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.9}
 header h1{margin:4px 0 2px;font-size:34px;line-height:1.15}
 header p{margin:6px auto 0;max-width:560px;font-size:17px;opacity:.96}
@@ -40,7 +40,7 @@ h2{font-size:26px;margin:14px 0 8px}h3{font-size:21px;margin:18px 0 6px}
 .bab>button{width:100%;text-align:left;background:none;border:0;padding:16px;font-size:19px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .bab .isi{display:none;padding:0 14px 14px}.bab.buka .isi{display:block}
 .cek{font-size:15px;color:var(--hijau);font-weight:700;white-space:nowrap}
-.frasa{border-top:1px solid #f0e4cc;padding:14px 2px}
+.frasa{border-top:1px solid #e2efe2;padding:14px 2px}
 .frasa .arti{font-weight:700;font-size:19px}
 .frasa .han{font-size:30px;line-height:1.35;margin:2px 0}
 .frasa .pin{color:var(--biru);font-weight:600}
@@ -59,19 +59,32 @@ input.cari{width:100%;font-size:19px;padding:15px;border:2px solid var(--garis);
 .kartu .depan{font-size:26px;font-weight:700}
 .kartu .han{font-size:36px}.kartu .pin{color:var(--biru);font-weight:600}
 .baris{display:flex;gap:10px;margin-top:12px}.baris button{flex:1}
-.utama{background:var(--merah);color:#fff}.kedua{background:#f3e7cf;color:var(--ink)}
+.utama{background:var(--merah);color:#fff}.kedua{background:#e4efe4;color:var(--ink)}
 .pilihan{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:14px;padding:16px;font-size:19px;margin:10px 0;cursor:pointer}
 .pilihan.benar{border-color:var(--hijau);background:#e6f5f0}
 .pilihan.salah{border-color:var(--merah);background:#fdecec}
 .progres{background:#fff;border:2px solid var(--garis);border-radius:18px;padding:16px;margin:12px 0}
-.batang{height:16px;background:#f0e4cc;border-radius:999px;overflow:hidden}
+.batang{height:16px;background:#e2efe2;border-radius:999px;overflow:hidden}
 .batang i{display:block;height:100%;background:var(--hijau);width:0;transition:width .3s}
 footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
-.catatan{background:#fff3d6;border:2px solid #f0d48a;border-radius:14px;padding:14px;font-size:16px}
-.semangat{background:linear-gradient(135deg,#fff,#fff3d6);border:2px solid #f0d48a;border-radius:18px;padding:18px;margin:12px 0}
+.catatan{background:#eef6ee;border:2px solid #cfe3cf;border-radius:14px;padding:14px;font-size:16px}
+.semangat{background:linear-gradient(135deg,#fff,#eef6ee);border:2px solid #cfe3cf;border-radius:18px;padding:18px;margin:12px 0}
 .semangat h3{margin:0 0 8px;color:var(--merah2)}
 .semangat p{margin:0 0 8px}.semangat .dari{font-weight:700;color:var(--hijau);margin:0}
 .dengar:disabled{opacity:.65}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.gelembung{max-width:88%;padding:14px 16px;border-radius:18px;background:#fff;border:2px solid var(--garis)}
+.gelembung.guru{align-self:flex-start;border-bottom-left-radius:4px}
+.gelembung.ella{align-self:flex-end;background:#e6f5f0;border-color:#bfe3d6;border-bottom-right-radius:4px}
+.gelembung .han{font-size:28px;line-height:1.35}
+.gelembung .baca{color:var(--mut);font-size:16px}
+.gelembung .arti{font-weight:700}
+.mik{width:100%;background:var(--merah);color:#fff;border:0;border-radius:18px;padding:22px;font-size:23px;font-weight:800;cursor:pointer;margin:10px 0}
+.mik.dengar-suara{background:var(--hijau)}
+.mik:disabled{opacity:.6}
+.baris2{display:flex;gap:8px;flex-wrap:wrap}.baris2 button{flex:1}
+.skenario{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:14px;padding:16px;font-size:19px;font-weight:700;margin:10px 0;cursor:pointer}
+.skenario span{display:block;font-weight:400;color:var(--mut);font-size:16px}
 </style>
 </head>
 <body>
@@ -84,8 +97,8 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <nav id="nav">
 <button data-t="beranda" class="aktif">Beranda</button>
 <button data-t="belajar">Belajar</button>
+<button data-t="percakapan">Percakapan</button>
 <button data-t="kamus">Kamus</button>
-<button data-t="darurat">Darurat</button>
 <button data-t="hafalan">Hafalan</button>
 <button data-t="kuis">Kuis</button>
 </nav>
@@ -102,7 +115,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <p>1. Buka menu <b>Belajar</b>, pilih satu bab.<br>
 2. Tekan <b>Dengarkan</b> untuk dengar pengucapan Mandarin Taiwan.<br>
 3. Ulangi frasanya di menu <b>Hafalan</b> sampai hafal.<br>
-4. Kalau keadaan mendesak, buka menu <b>Darurat</b> dan tunjukkan tulisan besarnya ke orang Taiwan.</p>
+4. Buka menu <b>Percakapan</b> untuk latihan ngobrol pakai suara dengan guru AI gratis.</p>
 <p class="catatan">Tulisan <b>“dibaca kira-kira”</b> hanya bantuan awal supaya berani bicara. Pengucapan yang benar dengarkan dari tombol Dengarkan, karena nada Mandarin mengubah arti kata.</p>
 <button class="besar utama" style="width:100%" onclick="pindah('belajar')">Mulai Belajar</button>
 </section>
@@ -116,17 +129,52 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <div id="daftarBab"></div>
 </section>
 
+<section id="percakapan">
+<h2>Latihan Percakapan Suara</h2>
+<p class="sub">Ngobrol latihan pakai suara, bukan ketik. Guru bertanya dalam bahasa Taiwan, Ella tekan tombol mikrofon besar lalu jawab dengan suara. Di bawah ada guru AI gratis untuk ngobrol bebas, dan latihan terpandu sebagai cadangan.</p>
+<p class="catatan" id="infoMik"></p>
+<h3>Ngobrol dengan Guru AI (gratis)</h3>
+<p class="sub">Tekan tombol mikrofon, lalu bicara. Ella boleh bicara bahasa Taiwan atau Bahasa Indonesia. Guru AI menjawab dan membacakan jawabannya.</p>
+<div class="chatlog" id="chatlogAI"></div>
+<p class="sub" id="statusAI"></p>
+<button class="mik" id="tombolMikAI" onclick="mulaiDengarAI()">🎤 Tekan lalu bicara dengan AI</button>
+<div class="baris2">
+<button class="besar kedua" id="bahasaAI" onclick="gantiBahasaAI()">Bahasa bicara: Taiwan</button>
+<button class="besar kedua" onclick="putarUlangAI()">Putar ulang jawaban AI</button>
+</div>
+<div class="baris2" style="margin-top:8px">
+<input class="cari" id="ketikAI" type="text" placeholder="Cadangan: ketik di sini bila mikrofon tidak bisa" style="flex:3">
+<button class="besar utama" style="flex:1" onclick="kirimKetikAI()">Kirim</button>
+</div>
+<h3>Latihan Terpandu (cadangan)</h3>
+<div id="daftarSkenario"></div>
+<div id="areaChat" style="display:none">
+<h3 id="judulSkenario"></h3>
+<p class="sub" id="skorChat"></p>
+<div class="chatlog" id="chatlog"></div>
+<p class="sub" id="umpanBalik"></p>
+<button class="mik" id="tombolMik" onclick="mulaiDengar()">🎤 Tekan lalu bicara</button>
+<div class="baris2">
+<button class="besar kedua" onclick="putarChat('q')">Dengarkan pertanyaan</button>
+<button class="besar kedua" onclick="putarChat('a')">Dengarkan contoh jawaban</button>
+</div>
+<div class="baris2" style="margin-top:8px">
+<button class="besar kedua" onclick="ulangiLangkah()">Ulangi</button>
+<button class="besar kedua" onclick="lewatiLangkah()">Lewati</button>
+<button class="besar utama" id="tombolLanjut" onclick="langkahBerikut()" style="display:none">Lanjut</button>
+</div>
+<h3>Pilihan jawaban sentuh (cadangan)</h3>
+<p class="sub">Kalau mikrofon tidak bisa dipakai, tekan jawaban yang benar di bawah ini.</p>
+<div id="pilihanChat"></div>
+<button class="besar kedua" style="width:100%;margin-top:10px" onclick="kembaliSkenario()">Ganti skenario</button>
+</div>
+</section>
+
 <section id="kamus">
 <h2>Kamus Cepat</h2>
 <p class="sub">Cari kata Indonesia, misalnya: gaji, sakit, lembur, majikan, obat.</p>
 <input class="cari" id="cari" type="search" placeholder="Ketik kata yang dicari...">
 <div id="hasilCari"></div>
-</section>
-
-<section id="darurat">
-<h2>Kalimat Darurat</h2>
-<p class="sub">Tunjukkan tulisan besar ini ke majikan atau orang Taiwan di dekatmu.</p>
-<div id="daftarDarurat"></div>
 </section>
 
 <section id="hafalan">
@@ -383,6 +431,171 @@ function renderPM(){
   "<div class='isi'><p class='sub'>"+esc(bab.ket)+"</p>"+isi+"</div></div>";
  }).join("");
 }
+
+var SKENARIO=[{"judul": "1. Perkenalan Diri Ella", "ket": "Latihan menjawab pertanyaan perkenalan, sesuai catatan Ella.", "langkah": [[["你叫什麼名字？", "ni ciao sen-me ming-ce", "Nama kamu siapa?"], ["我的名字叫 Ella", "wo te ming-ce ciao Ella", "Nama saya Ella"], ["Ella", "我的名字", "我叫"], [["我的名字叫 Ella", "wo te ming-ce ciao Ella"], ["我從印尼來", "wo chong Inni lai"], ["我結婚了", "wo cie-hun le"]]], [["你從哪裡來？", "ni chong na-li lai", "Kamu berasal dari mana?"], ["我從印尼來", "wo chong Inni lai", "Saya berasal dari Indonesia"], ["印尼", "印尼來"], [["我有一個孩子", "wo you yi-ke haice"], ["我從印尼來", "wo chong Inni lai"], ["我今年二十七歲", "wo cin-nien er-she-chi sue"]]], [["你今年幾歲？", "ni cin-nien ci sue", "Tahun ini umurmu berapa?"], ["我今年二十七歲", "wo cin-nien er-she-chi sue", "Umur saya 27 tahun"], ["二十七", "27"], [["我結婚了", "wo cie-hun le"], ["我今年二十七歲", "wo cin-nien er-she-chi sue"], ["我從印尼來", "wo chong Inni lai"]]], [["你結婚了嗎？", "ni cie-hun le ma", "Kamu sudah menikah?"], ["我結婚了", "wo cie-hun le", "Saya sudah menikah"], ["結婚了", "結婚"], [["我還沒結婚", "wo hai mei cie-hun"], ["我結婚了", "wo cie-hun le"], ["我有一個孩子", "wo you yi-ke haice"]]], [["你有孩子嗎？", "ni you haice ma", "Kamu punya anak?"], ["我有一個孩子", "wo you yi-ke haice", "Saya punya satu anak"], ["一個孩子", "有孩子", "孩子"], [["我沒有孩子", "wo mei-you haice"], ["我結婚了", "wo cie-hun le"], ["我有一個孩子", "wo you yi-ke haice"]]], [["你為什麼來台灣工作？", "ni wei sen-me lai Taiwan kung-cuo", "Kenapa kamu kerja ke Taiwan?"], ["我到台灣工作，賺錢給家人和小孩", "wo tao Taiwan kung-cuo, cuan-jien kei ciaren han siao-hai", "Saya kerja ke Taiwan cari uang untuk keluarga dan anak"], ["賺錢", "家人", "小孩", "台灣工作"], [["我要買這個", "wo yao mai ce-ke"], ["我到台灣工作，賺錢給家人和小孩", "wo tao Taiwan kung-cuo cuan-jien kei ciaren han siao-hai"], ["我不舒服", "wo pu su-fu"]]]]}, {"judul": "2. Hari Pertama Kerja", "ket": "Ngobrol dengan majikan di hari pertama.", "langkah": [[["你今天第一天上班嗎？", "ni cin-thien ti-yi-thien sang-pan ma", "Hari ini hari pertama kamu kerja?"], ["是，我今天第一天上班", "she, wo cin-thien ti-yi-thien sang-pan", "Ya, hari ini hari pertama saya bekerja"], ["第一天", "是"], [["是，我今天第一天上班", "she wo cin-thien ti-yi-thien sang-pan"], ["我今天放假", "wo cin-thien fang-cia"], ["我要付錢", "wo yao fu chien"]]], [["你會說中文嗎？", "ni huei suo cong-wen ma", "Kamu bisa bahasa Mandarin?"], ["我會一點中文", "wo huei yi-tien cong-wen", "Saya bisa sedikit bahasa Mandarin"], ["一點中文", "會一點"], [["我會一點中文", "wo huei yi-tien cong-wen"], ["我聽不懂", "wo thing pu tong"], ["做完了", "cuo wan le"]]], [["你聽得懂嗎？", "ni thing-te-tong ma", "Kamu paham yang saya katakan?"], ["我聽不懂，請再說一次", "wo thing pu tong, ching cai suo yi-ce", "Saya tidak paham, tolong ulangi"], ["聽不懂", "再說一次"], [["知道了", "ce-tao le"], ["我聽不懂，請再說一次", "wo thing pu tong ching cai suo yi-ce"], ["好", "hao"]]], [["有問題可以問我", "you wen-thi khe-i wen wo", "Kalau ada masalah boleh tanya saya"], ["謝謝，請多多指教", "sie-sie, ching tuo-tuo ce-ciao", "Terima kasih, mohon bimbingannya"], ["謝謝", "多多指教"], [["謝謝，請多多指教", "sie-sie ching tuo-tuo ce-ciao"], ["我要投訴", "wo yao thou-su"], ["太貴了", "thai kuei le"]]]]}, {"judul": "3. Majikan Memberi Perintah", "ket": "Menjawab perintah kerja dengan suara.", "langkah": [[["把這個搬到那邊，好嗎？", "pa ce-ke pan tao na-pien, hao ma", "Pindahkan ini ke sana, ya?"], ["好，知道了", "hao, ce-tao le", "Baik, mengerti"], ["好", "知道了"], [["還沒", "hai mei"], ["好，知道了", "hao ce-tao le"], ["我不舒服", "wo pu su-fu"]]], [["小心，很重", "siao-sin, hen cong", "Hati-hati, ini berat"], ["好，我會小心", "hao, wo huei siao-sin", "Baik, saya akan hati-hati"], ["小心", "好"], [["好，我會小心", "hao wo huei siao-sin"], ["材料用完了", "chai-liao yong wan le"], ["幾點下班", "ci tien sia-pan"]]], [["做完了嗎？", "cuo wan le ma", "Sudah selesai?"], ["做完了", "cuo wan le", "Sudah selesai"], ["做完了", "還沒"], [["做完了", "cuo wan le"], ["我要請假", "wo yao ching-cia"], ["我有健保卡", "wo you cien-pao-kha"]]], [["今天要加班，可以嗎？", "cin-thien yao cia-pan, khe-i ma", "Hari ini lembur, bisa?"], ["可以，今天加班", "khe-i, cin-thien cia-pan", "Bisa, hari ini lembur"], ["可以", "加班"], [["不可以", "pu khe-i"], ["可以，今天加班", "khe-i cin-thien cia-pan"], ["我頭痛", "wo thou thong"]]]]}, {"judul": "4. Izin Sakit", "ket": "Bicara saat badan tidak enak dan minta izin.", "langkah": [[["你怎麼了？", "ni cen-me le", "Kamu kenapa?"], ["我不舒服，我發燒了", "wo pu su-fu, wo fa-sao le", "Saya tidak enak badan, saya demam"], ["不舒服", "發燒"], [["我很好", "wo hen hao"], ["我不舒服，我發燒了", "wo pu su-fu wo fa-sao le"], ["我要買這個", "wo yao mai ce-ke"]]], [["你要請假嗎？", "ni yao ching-cia ma", "Kamu mau izin?"], ["我今天要請病假", "wo cin-thien yao ching ping-cia", "Hari ini saya mau izin sakit"], ["請病假", "病假"], [["我今天要請病假", "wo cin-thien yao ching ping-cia"], ["我今天加班", "wo cin-thien cia-pan"], ["做完了", "cuo wan le"]]], [["你有健保卡嗎？", "ni you cien-pao-kha ma", "Kamu punya kartu asuransi kesehatan?"], ["我有健保卡", "wo you cien-pao-kha", "Saya punya kartu asuransi kesehatan"], ["健保卡", "有"], [["我沒有", "wo mei-you"], ["我有健保卡", "wo you cien-pao-kha"], ["謝謝", "sie-sie"]]], [["明天可以上班嗎？", "ming-thien khe-i sang-pan ma", "Besok bisa kerja?"], ["明天可以上班", "ming-thien khe-i sang-pan", "Besok bisa kerja"], ["可以上班", "明天可以"], [["明天可以上班", "ming-thien khe-i sang-pan"], ["我還沒", "wo hai mei"], ["多少錢", "tuo-sao chien"]]]]}, {"judul": "5. Belanja", "ket": "Ngobrol dengan penjual di toko.", "langkah": [[["你要買什麼？", "ni yao mai sen-me", "Kamu mau beli apa?"], ["我要買這個", "wo yao mai ce-ke", "Saya mau beli ini"], ["買這個", "這個"], [["我要買這個", "wo yao mai ce-ke"], ["我不舒服", "wo pu su-fu"], ["我結婚了", "wo cie-hun le"]]], [["你要買這個嗎？", "ni yao mai ce-ke ma", "Kamu mau beli ini?"], ["多少錢？可以便宜一點嗎？", "tuo-sao chien? khe-i phien-i yi-tien ma", "Berapa harganya? Boleh lebih murah?"], ["多少錢", "便宜"], [["多少錢？可以便宜一點嗎？", "tuo-sao chien khe-i phien-i yi-tien ma"], ["做完了", "cuo wan le"], ["我有一個孩子", "wo you yi-ke haice"]]], [["太貴了嗎？", "thai kuei le ma", "Terlalu mahal ya?"], ["太貴了", "thai kuei le", "Terlalu mahal"], ["太貴"], [["不貴", "pu kuei"], ["太貴了", "thai kuei le"], ["知道了", "ce-tao le"]]], [["你要付錢嗎？", "ni yao fu chien ma", "Kamu mau bayar?"], ["我要付錢", "wo yao fu chien", "Saya mau bayar"], ["付錢"], [["我要付錢", "wo yao fu chien"], ["我還沒做完", "wo hai mei cuo wan"], ["請再說一次", "ching cai suo yi-ce"]]]]}];
+
+var chatS=0,chatL=0,chatBenar=0,chatTotal=0,chatSelesai=false;
+function normTeks(t){return (t||"").toLowerCase().replace(/[\s，。？！、,.?!'’"“”]/g,"")}
+function gelembung(siapa,x){
+ var d=document.createElement("div");d.className="gelembung "+siapa;
+ d.innerHTML="<div class='arti'>"+esc(x[2])+"</div><div class='han'>"+esc(x[0])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[1])+"</div>";
+ el("chatlog").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function renderSkenario(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ el("infoMik").textContent=SR
+  ?"Mikrofon: tekan tombol merah besar, izinkan mikrofon, lalu jawab dengan suara bahasa Taiwan. Suara hanya diproses browser untuk latihan ini."
+  :"Maaf, browser ini tidak mendukung pengenalan suara, jadi Ella belum bisa menjawab pakai mikrofon di sini. Pakai pilihan jawaban sentuh di bawah pertanyaan sebagai cadangan, dan tombol Dengarkan tetap bisa dipakai. Di iPhone, coba buka dari Safari terbaru; bila tetap tidak ada, memang belum didukung.";
+ el("daftarSkenario").innerHTML=SKENARIO.map(function(sk,i){
+  return "<button class='skenario' onclick='mulaiSkenario("+i+")'>"+esc(sk.judul)+"<span>"+esc(sk.ket)+" ("+sk.langkah.length+" pertanyaan)</span></button>";
+ }).join("");
+}
+function mulaiSkenario(i){
+ chatS=i;chatL=0;chatBenar=0;chatTotal=0;
+ el("daftarSkenario").style.display="none";el("areaChat").style.display="block";
+ el("judulSkenario").textContent=SKENARIO[i].judul;
+ el("chatlog").innerHTML="";tampilLangkah();
+}
+function kembaliSkenario(){el("areaChat").style.display="none";el("daftarSkenario").style.display="block";renderSkenario()}
+function tampilLangkah(){
+ chatSelesai=false;
+ var langkah=SKENARIO[chatS].langkah[chatL];
+ el("skorChat").textContent="Pertanyaan "+(chatL+1)+" dari "+SKENARIO[chatS].langkah.length+" • Benar "+chatBenar+" dari "+chatTotal+" jawaban.";
+ el("umpanBalik").textContent="";
+ el("tombolLanjut").style.display="none";
+ gelembung("guru",langkah[0]);
+ el("pilihanChat").innerHTML=langkah[3].map(function(o,i){
+  return "<button class='pilihan' onclick='jawabSentuh("+i+")'>"+esc(o[0])+"<br><span class='baca'>dibaca kira-kira: "+esc(o[1])+"</span></button>";
+ }).join("");
+ putarChat("q");
+}
+function putarChat(kind){
+ var langkah=SKENARIO[chatS].langkah[chatL];
+ var teks=kind==="q"?langkah[0][0]:langkah[1][0];
+ if(audioAktif){audioAktif.pause();audioAktif=null}
+ var a=new Audio(window.location.origin+"/audio/chat"+(chatS+1)+"-"+(chatL+1)+"-"+kind+".mp3?v=1");
+ a.preload="auto";a.setAttribute("playsinline","");audioAktif=a;
+ a.onerror=function(){bicaraCadangan(teks)};
+ var j=a.play();if(j&&j.catch)j.catch(function(){});
+}
+function nilaiJawaban(transkrip){
+ if(chatSelesai)return;
+ var langkah=SKENARIO[chatS].langkah[chatL];
+ var n=normTeks(transkrip);
+ var benar=langkah[2].some(function(k){return n.indexOf(normTeks(k))>=0});
+ chatTotal++;if(benar)chatBenar++;chatSelesai=true;
+ gelembung("ella",[transkrip||"(tidak terdengar)","","Yang terdengar dari suara Ella"]);
+ el("umpanBalik").innerHTML=benar
+  ?"<b>Betul, bagus Ella!</b> Jawaban yang benar: "+esc(langkah[1][0])+" ("+esc(langkah[1][1])+")"
+  :"<b>Kurang tepat, tidak apa-apa.</b> Jawaban yang benar: "+esc(langkah[1][0])+" ("+esc(langkah[1][1])+") — tekan Dengarkan contoh jawaban, lalu Ulangi kalau mau coba lagi.";
+ el("skorChat").textContent="Pertanyaan "+(chatL+1)+" dari "+SKENARIO[chatS].langkah.length+" • Benar "+chatBenar+" dari "+chatTotal+" jawaban.";
+ el("tombolLanjut").style.display="block";
+ el("tombolLanjut").textContent=chatL+1>=SKENARIO[chatS].langkah.length?"Selesai":"Lanjut";
+ putarChat("a");
+ try{localStorage.setItem("ella-chat-skor",JSON.stringify({benar:chatBenar,total:chatTotal,skenario:chatS}))}catch(e){}
+}
+function jawabSentuh(i){
+ var langkah=SKENARIO[chatS].langkah[chatL];
+ nilaiJawaban(langkah[3][i][0]);
+}
+function mulaiDengar(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var btn=el("tombolMik");
+ if(!SR){
+  el("umpanBalik").innerHTML="<b>Browser ini tidak mendukung pengenalan suara.</b> Ella belum bisa menjawab pakai mikrofon di sini. Pakai pilihan jawaban sentuh di bawah ya.";
+  return;
+ }
+ var r=new SR();r.lang="zh-TW";r.interimResults=false;r.maxAlternatives=3;
+ btn.disabled=true;btn.classList.add("dengar-suara");btn.textContent="Mendengarkan... bicara sekarang";
+ var dapat=false;
+ r.onresult=function(ev){
+  dapat=true;
+  var hasil=[];
+  for(var i=0;i<ev.results[0].length;i++)hasil.push(ev.results[0][i].transcript);
+  var langkah=SKENARIO[chatS].langkah[chatL];
+  var pilih=hasil[0];
+  for(var j=0;j<hasil.length;j++){
+   if(langkah[2].some(function(k){return normTeks(hasil[j]).indexOf(normTeks(k))>=0})){pilih=hasil[j];break}
+  }
+  nilaiJawaban(pilih);
+ };
+ r.onerror=function(ev){
+  el("umpanBalik").innerHTML="<b>Mikrofon belum bisa dipakai ("+esc(ev.error||"error")+").</b> Izinkan mikrofon untuk situs ini, atau pakai pilihan jawaban sentuh di bawah.";
+ };
+ r.onend=function(){btn.disabled=false;btn.classList.remove("dengar-suara");btn.textContent="🎤 Tekan lalu bicara"};
+ try{r.start()}catch(e){btn.disabled=false;btn.classList.remove("dengar-suara");btn.textContent="🎤 Tekan lalu bicara"}
+}
+function ulangiLangkah(){chatSelesai=false;el("tombolLanjut").style.display="none";el("umpanBalik").textContent="Coba lagi ya, tekan mikrofon lalu jawab dengan suara.";putarChat("q")}
+function lewatiLangkah(){if(!chatSelesai){chatTotal++;chatSelesai=true}langkahBerikut()}
+function langkahBerikut(){
+ if(chatL+1>=SKENARIO[chatS].langkah.length){
+  el("umpanBalik").innerHTML="<b>Skenario selesai. Semangat bojoku!</b> Skor Ella: benar "+chatBenar+" dari "+chatTotal+" jawaban.";
+  el("tombolLanjut").style.display="none";el("pilihanChat").innerHTML="";
+  return;
+ }
+ chatL++;tampilLangkah();
+}
+
+
+var riwayatAI=[],bahasaAI="zh-TW",balasanTerakhirAI="";
+function gelembungAI(siapa,teks){
+ var d=document.createElement("div");d.className="gelembung "+siapa;
+ d.innerHTML="<div>"+esc(teks).replace(/\n/g,"<br>")+"</div>";
+ el("chatlogAI").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function sapaAI(){
+ if(el("chatlogAI").children.length)return;
+ gelembungAI("guru","Halo Ella, semangat bojoku. Saya guru AI gratis untuk latihan bahasa Taiwan. Tekan tombol mikrofon lalu bicara ya. Coba jawab pertanyaan ini: 你叫什麼名字？ (ni ciao sen-me ming-ce) artinya: nama kamu siapa?");
+}
+function gantiBahasaAI(){
+ bahasaAI=bahasaAI==="zh-TW"?"id-ID":"zh-TW";
+ el("bahasaAI").textContent="Bahasa bicara: "+(bahasaAI==="zh-TW"?"Taiwan":"Indonesia");
+}
+function bicaraTeksAI(teks){
+ if(!("speechSynthesis" in window)){el("statusAI").textContent="HP ini tidak mendukung suara bacaan. Jawaban AI tetap bisa dibaca di layar.";return}
+ speechSynthesis.cancel();
+ var han=teks.match(/[\u4e00-\u9fff][\u4e00-\u9fff，。？！、\s]*/g);
+ var pakaiHan=han&&han.join("").replace(/\s/g,"").length>=4;
+ var u=new SpeechSynthesisUtterance(pakaiHan?han.join(" "):teks);
+ u.lang=pakaiHan?"zh-TW":"id-ID";u.rate=.85;
+ var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pakaiHan?"zh":"id")===0});
+ if(v.length)u.voice=v[0];
+ else if(pakaiHan)el("statusAI").textContent="Suara Mandarin di HP ini tidak ada, jadi bacaan mungkin kurang tepat. Tulisannya tetap benar, dan tombol Dengarkan di bab pelajaran suaranya dari web.";
+ speechSynthesis.speak(u);
+}
+function putarUlangAI(){if(balasanTerakhirAI)bicaraTeksAI(balasanTerakhirAI)}
+async function kirimAI(pesan){
+ pesan=(pesan||"").trim();if(!pesan)return;
+ gelembungAI("ella",pesan);
+ el("statusAI").textContent="Guru AI sedang menjawab...";
+ try{
+  var r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({pesan:pesan,riwayat:riwayatAI})});
+  var data=await r.json().catch(function(){return{}});
+  if(!r.ok||!data.balasan)throw new Error(data.error||("HTTP "+r.status));
+  balasanTerakhirAI=data.balasan;
+  gelembungAI("guru",data.balasan);
+  riwayatAI.push({role:"user",content:pesan},{role:"assistant",content:data.balasan});
+  riwayatAI=riwayatAI.slice(-8);
+  el("statusAI").textContent="";
+  bicaraTeksAI(data.balasan);
+ }catch(e){
+  el("statusAI").textContent="Maaf Ella, AI gratisnya belum bisa menjawab: "+e.message;
+ }
+}
+function kirimKetikAI(){var v=el("ketikAI").value;el("ketikAI").value="";kirimAI(v)}
+function mulaiDengarAI(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var btn=el("tombolMikAI");
+ if(!SR){el("statusAI").textContent="Browser ini tidak mendukung pengenalan suara, jadi mikrofon belum bisa dipakai di sini. Di iPhone coba Safari terbaru; bila tetap tidak bisa, pakai kolom ketik cadangan atau latihan terpandu sentuh di bawah.";return}
+ var r=new SR();r.lang=bahasaAI;r.interimResults=false;r.maxAlternatives=1;
+ btn.disabled=true;btn.classList.add("dengar-suara");btn.textContent="Mendengarkan... bicara sekarang";
+ r.onresult=function(ev){kirimAI(ev.results[0][0].transcript)};
+ r.onerror=function(ev){el("statusAI").textContent="Mikrofon belum bisa dipakai ("+(ev.error||"error")+"). Izinkan mikrofon untuk situs ini, atau pakai kolom ketik cadangan."};
+ r.onend=function(){btn.disabled=false;btn.classList.remove("dengar-suara");btn.textContent="🎤 Tekan lalu bicara dengan AI"};
+ try{r.start()}catch(e){btn.disabled=false;btn.classList.remove("dengar-suara");btn.textContent="🎤 Tekan lalu bicara dengan AI"}
+}
+
 function frasaHTML(b,f){
  var x=BAB[b].frasa[f];
  var tombolSuara=BAB[b].hokkien?"":"<button class='dengar' onclick='bicara("+b+","+f+",this)'>Dengarkan</button>";
@@ -438,13 +651,6 @@ function cari(){
  el("hasilCari").innerHTML=out.length?out.join(""):"<p>Tidak ketemu. Coba kata lain, misalnya: sakit, gaji, makan, obat.</p>";
 }
 el("cari").addEventListener("input",cari);
-function renderDarurat(){
- el("daftarDarurat").innerHTML=DARURAT.map(function(f){
-  var x=BAB[8].frasa[f];
-  return "<div class='darurat'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div><div class='pin'>"+esc(x[2])+"</div>"+
-  "<div class='aksi' style='justify-content:center'><button class='dengar' onclick='bicara(8,"+f+",this)'>Dengarkan</button></div></div>";
- }).join("");
-}
 var kartuList=[],kartuI=0,kartuBalik=false;
 function siapHafalan(){
  kartuList=BAB.flatMap(function(bab,b){return bab.frasa.map(function(_,f){return kunci(b,f)})});
@@ -487,7 +693,7 @@ function pindah(id){
  if(id==="hafalan")siapHafalan();
 }
 document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){pindah(b.dataset.t)}});
-renderJalur();renderPerkenalan();renderJawaban();renderPM();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
+renderJalur();renderSkenario();sapaAI();renderPerkenalan();renderJawaban();renderPM();renderBab();siapHafalan();soalBaru();cari();
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
