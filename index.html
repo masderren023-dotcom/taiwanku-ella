@@ -108,10 +108,11 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 </section>
 
 <section id="belajar">
-<h2>10 Bab Pelajaran</h2>
+<h2>Bab Pelajaran Ella</h2>
 <p class="sub">Tekan judul bab untuk membuka frasanya. Tandai selesai kalau sudah dibaca dan didengarkan.</p>
 <div id="daftarPerkenalan"></div>
 <div id="daftarJawaban"></div>
+<div id="daftarPM"></div>
 <div id="daftarBab"></div>
 </section>
 
@@ -354,6 +355,34 @@ function renderJawaban(){
  "<button onclick=\"el('babJawaban').classList.toggle('buka')\"><span>★ Jawaban Pendek Minggu Pertama</span></button>"+
  "<div class='isi'><p class='sub'>Jawaban pendek yang paling sering dipakai Ella saat menerima perintah kerja.</p>"+isi+"</div></div>";
 }
+
+// Bab tambahan dari bahan kalimat kerja pekerja migran Taiwan, ditulis ulang untuk Ella.
+var PM=[{"judul": "Sapaan dan Panggilan Majikan", "ket": "Panggilan aman untuk majikan dan orang di rumah.", "frasa": [["Halo bos", "老闆好", "Lǎobǎn hǎo", "laopan hao"], ["Halo nyonya bos", "老闆娘好", "Lǎobǎnniáng hǎo", "laopan-niang hao"], ["Saya orang Indonesia", "我是印尼人", "Wǒ shì Yìnní rén", "wo she Inni ren"], ["Saya harus memanggil Anda apa?", "請問您怎麼稱呼？", "Qǐngwèn nín zěnme chēnghu?", "ching wen nin cen-me cheng-hu"]]}, {"judul": "Instruksi di Tempat Kerja", "ket": "Perintah yang sering terdengar di pabrik dan tempat kerja.", "frasa": [["Pindahkan ini ke sana", "把這個搬到那邊", "Bǎ zhège bān dào nàbiān", "pa ce-ke pan tao na-pien"], ["Hati-hati, ini berat", "小心，很重", "Xiǎoxīn, hěn zhòng", "siao-sin, hen cong"], ["Pakai sarung tangan", "戴手套", "Dài shǒutào", "tai sou-thao"], ["Ini cara mengerjakannya bagaimana?", "這個要怎麼做？", "Zhège yào zěnme zuò?", "ce-ke yao cen-me cuo"], ["Hari ini lembur tidak?", "今天要加班嗎？", "Jīntiān yào jiābān ma?", "cin-thien yao cia-pan ma"], ["Jam berapa pulang kerja?", "幾點下班？", "Jǐ diǎn xiàbān?", "ci tien sia-pan"], ["Bahannya sudah habis", "材料用完了", "Cáiliào yòng wán le", "chai-liao yong wan le"], ["Saya salah mengerjakan, maaf", "我做錯了，對不起", "Wǒ zuò cuò le, duìbuqǐ", "wo cuo chuo le, tuei-pu-chi"]]}, {"judul": "Merawat Kakek dan Nenek", "ket": "Kalimat harian untuk akong dan ama di rumah.", "frasa": [["Nenek, waktunya makan", "阿嬤，吃飯了", "Āmà, chīfàn le", "a-ma, che-fan le"], ["Sudah waktunya minum obat", "該吃藥了", "Gāi chī yào le", "kai che yao le"], ["Pelan-pelan, jangan buru-buru", "慢慢來，不要急", "Mànmàn lái, bú yào jí", "man-man lai, pu yao ci"], ["Anda tidak enak badan di mana?", "您哪裡不舒服？", "Nín nǎlǐ bù shūfu?", "nin na-li pu su-fu"], ["Kita jalan-jalan yuk", "我們去散步", "Wǒmen qù sànbù", "wo-men chi san-pu"], ["Air mandinya terlalu panas tidak?", "洗澡的水會不會太熱？", "Xǐzǎo de shuǐ huì bú huì tài rè?", "si-cao te suei huei pu huei thai re"], ["Kakek hari ini suasana hatinya baik", "阿公今天心情很好", "Āgōng jīntiān xīnqíng hěn hǎo", "a-kong cin-thien sin-ching hen hao"]]}, {"judul": "Di Klinik dan Rumah Sakit", "ket": "Kalimat sakit dan kartu kesehatan Taiwan.", "frasa": [["Saya tidak enak badan", "我不舒服", "Wǒ bù shūfu", "wo pu su-fu"], ["Kepala saya sakit", "我頭痛", "Wǒ tóu tòng", "wo thou thong"], ["Nenek jatuh", "阿嬤跌倒了", "Āmà diēdǎo le", "a-ma tie-tao le"], ["Obat ini sehari diminum berapa kali?", "這個藥一天吃幾次？", "Zhège yào yì tiān chī jǐ cì?", "ce-ke yao yi-thien che ci che"], ["Saya punya kartu asuransi kesehatan", "我有健保卡", "Wǒ yǒu jiànbǎokǎ", "wo you cien-pao-kha"]]}, {"judul": "Gaji, Izin, dan Menyampaikan Masalah", "ket": "Kalimat penting soal gaji, libur, agen, dan pengaduan. Nomor pengaduan pekerja migran Taiwan 1955, gratis 24 jam, ada bahasa Indonesia.", "frasa": [["Saya ingin izin libur satu hari", "我想請假一天", "Wǒ xiǎng qǐngjià yì tiān", "wo siang ching-cia yi-thien"], ["Gaji bulan ini belum saya terima", "這個月的薪水還沒有拿到", "Zhège yuè de xīnshuǐ hái méiyǒu ná dào", "ce-ke yue te sin-suei hai mei-you na-tao"], ["Saya ingin melihat slip gaji", "我想看薪資單", "Wǒ xiǎng kàn xīnzīdān", "wo siang khan sin-ce-tan"], ["Saya libur satu hari seminggu, benar?", "我一個星期休息一天，對嗎？", "Wǒ yí ge xīngqī xiūxi yì tiān, duì ma?", "wo yi-ke sing-chi siu-si yi-thien, tuei ma"], ["Boleh saya menelepon ke rumah?", "我可以打電話回家嗎？", "Wǒ kěyǐ dǎ diànhuà huí jiā ma?", "wo khe-i ta tien-hua huei cia ma"], ["Saya ingin menghubungi agen", "我想跟仲介聯絡", "Wǒ xiǎng gēn zhòngjiè liánluò", "wo siang ken cong-cie lien-luo"], ["Saya butuh penerjemah", "我需要翻譯", "Wǒ xūyào fānyì", "wo si-yao fan-yi"], ["Saya ingin mengadu", "我要投訴", "Wǒ yào tóusù", "wo yao thou-su"]]}, {"judul": "Kosakata Penting Kerja", "ket": "Kata yang muncul di semua situasi kerja di Taiwan.", "frasa": [["Bos / majikan laki-laki", "老闆", "Lǎobǎn", "laopan"], ["Nyonya bos / majikan perempuan", "老闆娘", "Lǎobǎnniáng", "laopan-niang"], ["Gaji", "薪水", "Xīnshuǐ", "sin-suei"], ["Lembur", "加班", "Jiābān", "cia-pan"], ["Libur", "放假", "Fàngjià", "fang-cia"], ["Izin / cuti", "請假", "Qǐngjià", "ching-cia"], ["Agen penyalur", "仲介", "Zhòngjiè", "cong-cie"], ["Kontrak", "合約", "Héyuē", "he-yue"], ["Dokter", "醫生", "Yīshēng", "i-seng"], ["Obat", "藥", "Yào", "yao"], ["Toilet", "廁所", "Cèsuǒ", "che-suo"], ["Makan", "吃飯", "Chīfàn", "che-fan"]]}];
+
+function bicaraPM(c,f,btn){
+ var teks=PM[c].frasa[f][1]; var label=btn?btn.textContent:"Dengarkan";
+ if(audioAktif){audioAktif.pause();audioAktif=null}
+ if(btn){btn.disabled=true;btn.textContent="Memutar..."}
+ var a=new Audio(window.location.origin+"/audio/pm"+(c+1)+"-"+(f+1)+".mp3?v=1");
+ a.preload="auto";a.setAttribute("playsinline","");audioAktif=a;
+ function selesai(){if(btn){btn.disabled=false;btn.textContent=label}if(audioAktif===a)audioAktif=null}
+ a.onended=selesai;
+ a.onerror=function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")};
+ var janji=a.play();
+ if(janji&&janji.catch)janji.catch(function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")});
+}
+function renderPM(){
+ el("daftarPM").innerHTML=PM.map(function(bab,c){
+  var isi=bab.frasa.map(function(x,f){
+   return "<div class='frasa'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div>"+
+   "<div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div>"+
+   "<div class='aksi'><button class='dengar' onclick='bicaraPM("+c+","+f+",this)'>Dengarkan</button></div></div>";
+  }).join("");
+  return "<div class='bab' id='babPM"+c+"'>"+
+  "<button onclick=\"el('babPM"+c+"').classList.toggle('buka')\"><span>"+bab.judul+"</span></button>"+
+  "<div class='isi'><p class='sub'>"+esc(bab.ket)+"</p>"+isi+"</div></div>";
+ }).join("");
+}
 function frasaHTML(b,f){
  var x=BAB[b].frasa[f];
  var tombolSuara=BAB[b].hokkien?"":"<button class='dengar' onclick='bicara("+b+","+f+",this)'>Dengarkan</button>";
@@ -399,6 +428,10 @@ function cari(){
   if((x[0]+" "+x[1]+" "+x[2]).toLowerCase().indexOf(q)>=0)
    out.push("<div class='frasa'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div><div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div><div class='aksi'><button class='dengar' onclick='bicaraIntro("+f+",this)'>Dengarkan</button></div></div>");
  });
+ PM.forEach(function(bab,c){bab.frasa.forEach(function(x,f){
+  if((x[0]+" "+x[1]+" "+x[2]).toLowerCase().indexOf(q)>=0)
+   out.push("<div class='frasa'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div><div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div><div class='aksi'><button class='dengar' onclick='bicaraPM("+c+","+f+",this)'>Dengarkan</button></div></div>");
+ })});
  BAB.forEach(function(bab,b){bab.frasa.forEach(function(x,f){
   if((x[0]+" "+x[1]+" "+x[2]).toLowerCase().indexOf(q)>=0)out.push(frasaHTML(b,f));
  })});
@@ -454,7 +487,7 @@ function pindah(id){
  if(id==="hafalan")siapHafalan();
 }
 document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){pindah(b.dataset.t)}});
-renderJalur();renderPerkenalan();renderJawaban();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
+renderJalur();renderPerkenalan();renderJawaban();renderPM();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
