@@ -256,7 +256,8 @@ function bicara(b,f,btn){
  var label=btn?btn.textContent:"Dengarkan";
  if(audioAktif){audioAktif.pause();audioAktif=null}
  if(btn){btn.disabled=true;btn.textContent="Memutar..."}
- var a=new Audio("audio/b"+(b+1)+"-f"+(f+1)+".mp3");
+ var a=new Audio(window.location.origin+"/audio/b"+(b+1)+"-f"+(f+1)+".mp3?v=2");
+ a.preload="auto";a.setAttribute("playsinline","");
  audioAktif=a;
  function selesai(){if(btn){btn.disabled=false;btn.textContent=label}if(audioAktif===a)audioAktif=null}
  a.onended=selesai;
