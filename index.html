@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <p>1. Buka menu <b>Belajar</b>, pilih satu bab.<br>
 2. Tekan <b>Dengarkan</b> untuk dengar pengucapan Mandarin Taiwan.<br>
 3. Ulangi frasanya di menu <b>Hafalan</b> sampai hafal.<br>
-4. Buka menu <b>Percakapan</b> untuk latihan ngobrol pakai suara dengan guru AI gratis.</p>
+4. Buka menu <b>Percakapan</b> untuk latihan ngobrol pakai suara, guru bertanya lalu Ella menjawab dengan mikrofon.</p>
 <p class="catatan">Tulisan <b>“dibaca kira-kira”</b> hanya bantuan awal supaya berani bicara. Pengucapan yang benar dengarkan dari tombol Dengarkan, karena nada Mandarin mengubah arti kata.</p>
 <button class="besar utama" style="width:100%" onclick="pindah('belajar')">Mulai Belajar</button>
 </section>
@@ -131,22 +131,9 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 
 <section id="percakapan">
 <h2>Latihan Percakapan Suara</h2>
-<p class="sub">Ngobrol latihan pakai suara, bukan ketik. Guru bertanya dalam bahasa Taiwan, Ella tekan tombol mikrofon besar lalu jawab dengan suara. Di bawah ada guru AI gratis untuk ngobrol bebas, dan latihan terpandu sebagai cadangan.</p>
+<p class="sub">Ngobrol latihan pakai suara, bukan ketik. Guru bertanya dalam bahasa Taiwan, Ella tekan tombol mikrofon besar lalu jawab dengan suara.</p>
 <p class="catatan" id="infoMik"></p>
-<h3>Ngobrol dengan Guru AI (gratis)</h3>
-<p class="sub">Tekan tombol mikrofon, lalu bicara. Ella boleh bicara bahasa Taiwan atau Bahasa Indonesia. Guru AI menjawab dan membacakan jawabannya.</p>
-<div class="chatlog" id="chatlogAI"></div>
-<p class="sub" id="statusAI"></p>
-<button class="mik" id="tombolMikAI" onclick="mulaiDengarAI()">🎤 Tekan lalu bicara dengan AI</button>
-<div class="baris2">
-<button class="besar kedua" id="bahasaAI" onclick="gantiBahasaAI()">Bahasa bicara: Taiwan</button>
-<button class="besar kedua" onclick="putarUlangAI()">Putar ulang jawaban AI</button>
-</div>
-<div class="baris2" style="margin-top:8px">
-<input class="cari" id="ketikAI" type="text" placeholder="Cadangan: ketik di sini bila mikrofon tidak bisa" style="flex:3">
-<button class="besar utama" style="flex:1" onclick="kirimKetikAI()">Kirim</button>
-</div>
-<h3>Latihan Terpandu (cadangan)</h3>
+<h3>Pilih Skenario Latihan</h3>
 <div id="daftarSkenario"></div>
 <div id="areaChat" style="display:none">
 <h3 id="judulSkenario"></h3>
@@ -537,65 +524,6 @@ function langkahBerikut(){
 }
 
 
-var riwayatAI=[],bahasaAI="zh-TW",balasanTerakhirAI="";
-function gelembungAI(siapa,teks){
- var d=document.createElement("div");d.className="gelembung "+siapa;
- d.innerHTML="<div>"+esc(teks).replace(/\n/g,"<br>")+"</div>";
- el("chatlogAI").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});
-}
-function sapaAI(){
- if(el("chatlogAI").children.length)return;
- gelembungAI("guru","Halo Ella, semangat bojoku. Saya guru AI gratis untuk latihan bahasa Taiwan. Tekan tombol mikrofon lalu bicara ya. Coba jawab pertanyaan ini: 你叫什麼名字？ (ni ciao sen-me ming-ce) artinya: nama kamu siapa?");
-}
-function gantiBahasaAI(){
- bahasaAI=bahasaAI==="zh-TW"?"id-ID":"zh-TW";
- el("bahasaAI").textContent="Bahasa bicara: "+(bahasaAI==="zh-TW"?"Taiwan":"Indonesia");
-}
-function bicaraTeksAI(teks){
- if(!("speechSynthesis" in window)){el("statusAI").textContent="HP ini tidak mendukung suara bacaan. Jawaban AI tetap bisa dibaca di layar.";return}
- speechSynthesis.cancel();
- var han=teks.match(/[\u4e00-\u9fff][\u4e00-\u9fff，。？！、\s]*/g);
- var pakaiHan=han&&han.join("").replace(/\s/g,"").length>=4;
- var u=new SpeechSynthesisUtterance(pakaiHan?han.join(" "):teks);
- u.lang=pakaiHan?"zh-TW":"id-ID";u.rate=.85;
- var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pakaiHan?"zh":"id")===0});
- if(v.length)u.voice=v[0];
- else if(pakaiHan)el("statusAI").textContent="Suara Mandarin di HP ini tidak ada, jadi bacaan mungkin kurang tepat. Tulisannya tetap benar, dan tombol Dengarkan di bab pelajaran suaranya dari web.";
- speechSynthesis.speak(u);
-}
-function putarUlangAI(){if(balasanTerakhirAI)bicaraTeksAI(balasanTerakhirAI)}
-async function kirimAI(pesan){
- pesan=(pesan||"").trim();if(!pesan)return;
- gelembungAI("ella",pesan);
- el("statusAI").textContent="Guru AI sedang menjawab...";
- try{
-  var r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({pesan:pesan,riwayat:riwayatAI})});
-  var data=await r.json().catch(function(){return{}});
-  if(!r.ok||!data.balasan)throw new Error(data.error||("HTTP "+r.status));
-  balasanTerakhirAI=data.balasan;
-  gelembungAI("guru",data.balasan);
-  riwayatAI.push({role:"user",content:pesan},{role:"assistant",content:data.balasan});
-  riwayatAI=riwayatAI.slice(-8);
-  el("statusAI").textContent="";
-  bicaraTeksAI(data.balasan);
- }catch(e){
-  el("statusAI").textContent="Maaf Ella, AI gratisnya belum bisa menjawab: "+e.message;
- }
-}
-function kirimKetikAI(){var v=el("ketikAI").value;el("ketikAI").value="";kirimAI(v)}
-function mulaiDengarAI(){
- var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- var btn=el("tombolMikAI");
- if(!SR){el("statusAI").textContent="Browser ini tidak mendukung pengenalan suara, jadi mikrofon belum bisa dipakai di sini. Di iPhone coba Safari terbaru; bila tetap tidak bisa, pakai kolom ketik cadangan atau latihan terpandu sentuh di bawah.";return}
- var r=new SR();r.lang=bahasaAI;r.interimResults=false;r.maxAlternatives=1;
- btn.disabled=true;btn.classList.add("dengar-suara");btn.textContent="Mendengarkan... bicara sekarang";
- r.onresult=function(ev){kirimAI(ev.results[0][0].transcript)};
- r.onerror=function(ev){el("statusAI").textContent="Mikrofon belum bisa dipakai ("+(ev.error||"error")+"). Izinkan mikrofon untuk situs ini, atau pakai kolom ketik cadangan."};
- r.onend=function(){btn.disabled=false;btn.classList.remove("dengar-suara");btn.textContent="🎤 Tekan lalu bicara dengan AI"};
- try{r.start()}catch(e){btn.disabled=false;btn.classList.remove("dengar-suara");btn.textContent="🎤 Tekan lalu bicara dengan AI"}
-}
-
 function frasaHTML(b,f){
  var x=BAB[b].frasa[f];
  var tombolSuara=BAB[b].hokkien?"":"<button class='dengar' onclick='bicara("+b+","+f+",this)'>Dengarkan</button>";
@@ -693,7 +621,7 @@ function pindah(id){
  if(id==="hafalan")siapHafalan();
 }
 document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){pindah(b.dataset.t)}});
-renderJalur();renderSkenario();sapaAI();renderPerkenalan();renderJawaban();renderPM();renderBab();siapHafalan();soalBaru();cari();
+renderJalur();renderSkenario();renderPerkenalan();renderJawaban();renderPM();renderBab();siapHafalan();soalBaru();cari();
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
