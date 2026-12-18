@@ -29,7 +29,7 @@ module.exports = async (req,res)=>{
   let riwayat=Array.isArray(body.riwayat)?body.riwayat.slice(-8):[];
   riwayat=riwayat.filter(m=>m&&(m.role==="user"||m.role==="assistant")&&typeof m.content==="string")
                  .map(m=>({role:m.role,content:m.content.slice(0,500)}));
-  const token=process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN;
+  const token=process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN||req.headers["x-vercel-oidc-token"];
   if(!token){res.status(503).json({error:"AI belum aktif di server. Pakai latihan terpandu di bawah dulu ya."});return;}
   const messages=[{role:"system",content:SYSTEM},...riwayat,{role:"user",content:pesan}];
   let lastErr="";
