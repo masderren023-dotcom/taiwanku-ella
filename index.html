@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dibuat khusus untuk Ella — Belajar Bahasa Taiwan untuk TKI</title>
-<meta name="description" content="Belajar Mandarin Taiwan untuk TKI dari nol: frasa pabrik, majikan, gaji, jaga lansia, darurat, plus Hokkien dasar. Gratis, tanpa daftar.">
+<title>Dibuat khusus untuk Ella — Belajar Bahasa Taiwan</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Web belajar bahasa Taiwan pribadi untuk Ella: naskah perkenalan diri, frasa kerja, darurat, plus Hokkien dasar.">
 <meta name="theme-color" content="#d62828">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -75,10 +76,10 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 </head>
 <body>
 <header>
-<div class="kecil">Belajar Bahasa Taiwan untuk TKI</div>
+<div class="kecil">Belajar Bahasa Taiwan Khusus untuk Ella</div>
 <h1>Dibuat khusus untuk Ella</h1>
 <div class="untuk">Semangat bojoku</div>
-<p>Mandarin Taiwan untuk kerja, dari nol sampai bisa bicara dengan majikan. Pelan-pelan saja, satu frasa sehari juga kemajuan.</p>
+<p>Ini web pribadi Ella untuk belajar pelan-pelan, mulai dari naskah perkenalan diri sampai bisa bicara dengan majikan. Satu frasa sehari juga kemajuan.</p>
 </header>
 <nav id="nav">
 <button data-t="beranda" class="aktif">Beranda</button>
@@ -110,6 +111,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <h2>10 Bab Pelajaran</h2>
 <p class="sub">Tekan judul bab untuk membuka frasanya. Tandai selesai kalau sudah dibaca dan didengarkan.</p>
 <div id="daftarPerkenalan"></div>
+<div id="daftarJawaban"></div>
 <div id="daftarBab"></div>
 </section>
 
@@ -142,7 +144,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <div id="soal"></div>
 </section>
 </main>
-<footer>Dibuat khusus untuk Ella — gratis, tanpa daftar, tanpa iklan.<br>Progres tersimpan di HP ini saja.</footer>
+<footer>Dibuat khusus untuk Ella — web pribadi, progres tersimpan di HP ini saja.</footer>
 
 <script>
 // [arti, aksara tradisional, pinyin, dibaca kira-kira]
@@ -258,6 +260,16 @@ var PERKENALAN=[
 ["Tinggi saya 151 cm","我的身高一百五十一公分","Wǒ de shēngāo yìbǎi wǔshíyī gōngfēn","wo te sen-kao i-pai wu-she-yi kongfen"],
 ["Berat saya 49 kg","我的體重四十九公斤","Wǒ de tǐzhòng sìshíjiǔ gōngjīn","wo te ti-cong se-she-cio kongcin"],
 ["Dulu saya pernah kerja di Surabaya …","我以前曾經在泗水工作 …","Wǒ yǐqián céngjīng zài Sìshuǐ gōngzuò …","wo i-cien cheng-cing cai Surabaya kung-cuo …"]];
+
+var JAWABAN=[
+["Baik / oke","好","Hǎo","hao"],
+["Mengerti","知道了","Zhīdào le","ce-tao le"],
+["Belum","還沒","Hái méi","hai mei"],
+["Tolong ulangi sekali lagi","請再說一次","Qǐng zài shuō yí cì","ching cai suo yi-ce"],
+["Saya tidak paham (mendengar)","我聽不懂","Wǒ tīng bù dǒng","wo thing pu tong"],
+["Saya bisa sedikit bahasa Mandarin","我會一點中文","Wǒ huì yìdiǎn Zhōngwén","wo huei yi-tien cong-wen"],
+["Mohon bimbingannya","請多多指教","Qǐng duōduō zhǐjiào","ching tuo-tuo ce-ciao"],
+["Hari ini hari pertama saya bekerja","我今天第一天上班","Wǒ jīntiān dì yī tiān shàngbān","wo cin-thien ti-yi-thien sang-pan"]];
 var JALUR=[
 {nama:"Kerja Pabrik",ket:"Bab 1, 2, 3, 4, 5 paling penting",bab:[0,1,2,3,4]},
 {nama:"Jaga Lansia",ket:"Bab 1, 6, 7, 9, 10 paling penting",bab:[0,5,6,8,9]},
@@ -318,6 +330,29 @@ function renderPerkenalan(){
  el("daftarPerkenalan").innerHTML="<div class='bab sorot buka' id='babPerkenalan'>"+
  "<button onclick=\"el('babPerkenalan').classList.toggle('buka')\"><span>★ Perkenalan Diri Ella (paling utama)</span></button>"+
  "<div class='isi'><p class='sub'>Naskah perkenalan diri Ella, sesuai catatan hafalannya. Bagian titik-titik diisi sendiri ya.</p>"+isi+"</div></div>";
+}
+
+function bicaraJawaban(f,btn){
+ var teks=JAWABAN[f][1]; var label=btn?btn.textContent:"Dengarkan";
+ if(audioAktif){audioAktif.pause();audioAktif=null}
+ if(btn){btn.disabled=true;btn.textContent="Memutar..."}
+ var a=new Audio(window.location.origin+"/audio/extra-"+(f+1)+".mp3?v=1");
+ a.preload="auto";a.setAttribute("playsinline","");audioAktif=a;
+ function selesai(){if(btn){btn.disabled=false;btn.textContent=label}if(audioAktif===a)audioAktif=null}
+ a.onended=selesai;
+ a.onerror=function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")};
+ var janji=a.play();
+ if(janji&&janji.catch)janji.catch(function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")});
+}
+function renderJawaban(){
+ var isi=JAWABAN.map(function(x,f){
+  return "<div class='frasa'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div>"+
+  "<div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div>"+
+  "<div class='aksi'><button class='dengar' onclick='bicaraJawaban("+f+",this)'>Dengarkan</button></div></div>";
+ }).join("");
+ el("daftarJawaban").innerHTML="<div class='bab sorot' id='babJawaban'>"+
+ "<button onclick=\"el('babJawaban').classList.toggle('buka')\"><span>★ Jawaban Pendek Minggu Pertama</span></button>"+
+ "<div class='isi'><p class='sub'>Jawaban pendek yang paling sering dipakai Ella saat menerima perintah kerja.</p>"+isi+"</div></div>";
 }
 function frasaHTML(b,f){
  var x=BAB[b].frasa[f];
@@ -419,7 +454,7 @@ function pindah(id){
  if(id==="hafalan")siapHafalan();
 }
 document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){pindah(b.dataset.t)}});
-renderJalur();renderPerkenalan();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
+renderJalur();renderPerkenalan();renderJawaban();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
