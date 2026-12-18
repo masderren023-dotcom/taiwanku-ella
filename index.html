@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dibuat khusus untuk Ella — Belajar Bahasa Taiwan untuk TKI</title>
 <meta name="description" content="Belajar Mandarin Taiwan untuk TKI dari nol: frasa pabrik, majikan, gaji, jaga lansia, darurat, plus Hokkien dasar. Gratis, tanpa daftar.">
+<meta name="theme-color" content="#d62828">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ella">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <style>
 :root{--merah:#d62828;--merah2:#b51f1f;--hijau:#0e7c61;--krem:#fff8ec;--ink:#22252b;--mut:#5c6470;--garis:#ead9bd;--kartu:#fff;--biru:#14509e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -101,6 +109,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 <section id="belajar">
 <h2>10 Bab Pelajaran</h2>
 <p class="sub">Tekan judul bab untuk membuka frasanya. Tandai selesai kalau sudah dibaca dan didengarkan.</p>
+<div id="daftarPerkenalan"></div>
 <div id="daftarBab"></div>
 </section>
 
@@ -140,7 +149,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:15px}
 var BAB=[
 {judul:"1. Perkenalan dan Sapaan",frasa:[
 ["Halo","你好","Nǐ hǎo","ni hao"],
-["Selamat pagi","早安","Zǎo ān","cao an"],
+["Selamat pagi","早安","Zǎo ān","tsao an"],
 ["Terima kasih","謝謝","Xièxie","sie-sie"],
 ["Maaf / permisi","不好意思","Bù hǎoyìsi","pu hao-i-se"],
 ["Nama saya Ella","我叫 Ella","Wǒ jiào Ella","wo ciao Ella"],
@@ -179,7 +188,7 @@ var BAB=[
 ["Hari ini lembur sampai jam berapa?","今天加班到幾點？","Jīntiān jiābān dào jǐ diǎn?","cin-thien cia-pan tao ci tien"],
 ["Saya mau izin sakit hari ini","我今天要請病假","Wǒ jīntiān yào qǐng bìngjià","wo cin-thien yao ching ping-cia"],
 ["Saya mau cuti pulang ke Indonesia","我想請假回印尼","Wǒ xiǎng qǐngjià huí Yìnní","wo siang ching-cia huei in-ni"],
-["Gaji saya kurang","我的薪水不夠","Wǒ de xīnshuǐ bú gòu","wo te sin-suei pu kou"],
+["Jumlah gaji saya tidak benar","我的薪水金額不對","Wǒ de xīnshuǐ jīn'é bú duì","wo te sin-suei cin-e pu tuei"],
 ["Tolong beri saya slip gaji","請給我薪資單","Qǐng gěi wǒ xīnzī dān","ching kei wo sin-ce tan"],
 ["Hari libur saya hari apa?","我哪一天放假？","Wǒ nǎ yì tiān fàngjià?","wo na i thien fang-cia"],
 ["Saya mau kirim uang ke keluarga","我要匯錢給家人","Wǒ yào huì qián gěi jiārén","wo yao huei chien kei cia-ren"]]},
@@ -212,7 +221,7 @@ var BAB=[
 ["Jalan ini ke mana?","這條路去哪裡？","Zhè tiáo lù qù nǎlǐ?","ce thiao lu chi na-li"]]},
 {judul:"9. Rumah Sakit dan Darurat",frasa:[
 ["Tolong panggil ambulans","請叫救護車","Qǐng jiào jiùhùchē","ching ciao ciu-hu-che"],
-["Saya sakit, badan saya demam","我生病了，我發燒","Wǒ shēngbìng le, wǒ fāshāo","wo seng-ping le, wo fa-sao"],
+["Saya sakit, badan saya demam","我生病了，我發燒了","Wǒ shēngbìng le, wǒ fāshāo le","wo seng-ping le, wo fa-sao le"],
 ["Perut saya sakit","我肚子痛","Wǒ dùzi tòng","wo tu-ce thong"],
 ["Saya jatuh dan terluka","我跌倒受傷了","Wǒ diédǎo shòushāng le","wo tie-tao sou-sang le"],
 ["Saya alergi obat","我對藥物過敏","Wǒ duì yàowù guòmǐn","wo tuei yao-wu kuo-min"],
@@ -229,6 +238,26 @@ var BAB=[
 ["Sudah minum obat? (Hokkien)","食藥仔未？","Tsia̍h io̍h-á buē?","cia yo-a bue"],
 ["Saya tidak mengerti (Hokkien)","我聽無","Guá thiann bô","gua thia bo"]]}
 ];
+
+// Bab khusus perkenalan diri Ella, dari catatan tangan Ella 2026-12-18.
+// Ejaan "dibaca kira-kira" mengikuti catatan Ella supaya cocok dengan hafalannya.
+var PERKENALAN=[
+["Izinkan saya memperkenalkan diri","請讓我自我介紹","Qǐng ràng wǒ zìwǒ jièshào","ching rang wo ce-wo cie-sao"],
+["Halo guru, halo semuanya","老師好，大家好","Lǎoshī hǎo, dàjiā hǎo","laushe hao, tacia hao"],
+["Saya mau memperkenalkan diri","我要自我介紹","Wǒ yào zìwǒ jièshào","wo yao ce-wo cie-sao"],
+["Nama saya Ella …","我的名字叫 Ella …","Wǒ de míngzi jiào Ella …","wo te ming-ce ciao Ella …"],
+["Nomor dada saya …","我的編號是 …","Wǒ de biānhào shì …","wo te pien-hao she …"],
+["Saya berasal dari Indonesia","我從印尼來","Wǒ cóng Yìnní lái","wo chong Inni lai"],
+["Tahun ini umur saya 27 tahun","我今年二十七歲","Wǒ jīnnián èrshíqī suì","wo cin-nien er-she-chi sue"],
+["Saya sudah menikah","我結婚了","Wǒ jiéhūn le","wo cie-hun le"],
+["Saya punya satu anak","我有一個孩子","Wǒ yǒu yí ge háizi","wo you yi-ke haice"],
+["Saya kerja ke Taiwan cari uang untuk keluarga dan anak","我到台灣工作，賺錢給家人和小孩","Wǒ dào Táiwān gōngzuò, zhuànqián gěi jiārén hé xiǎohái","wo tao Taiwan kung-cuo, cuan-jien kei ciaren han siao-hai"],
+["Saya kerja ke Taiwan, suami menjaga anak saya","我到台灣工作，老公照顧我的孩子","Wǒ dào Táiwān gōngzuò, lǎogōng zhàogù wǒ de háizi","wo tao Taiwan kung-cuo, laokong cauku wo te haice"],
+["Keluarga saya ada tiga orang","我家有三個人","Wǒ jiā yǒu sān ge rén","wo cia you san-ke ren"],
+["Agama saya Islam","我信仰伊斯蘭教","Wǒ xìnyǎng Yīsīlánjiào","wo sin-yang i-se-lan-ciao"],
+["Tinggi saya 151 cm","我的身高一百五十一公分","Wǒ de shēngāo yìbǎi wǔshíyī gōngfēn","wo te sen-kao i-pai wu-she-yi kongfen"],
+["Berat saya 49 kg","我的體重四十九公斤","Wǒ de tǐzhòng sìshíjiǔ gōngjīn","wo te ti-cong se-she-cio kongcin"],
+["Dulu saya pernah kerja di Surabaya …","我以前曾經在泗水工作 …","Wǒ yǐqián céngjīng zài Sìshuǐ gōngzuò …","wo i-cien cheng-cing cai Surabaya kung-cuo …"]];
 var JALUR=[
 {nama:"Kerja Pabrik",ket:"Bab 1, 2, 3, 4, 5 paling penting",bab:[0,1,2,3,4]},
 {nama:"Jaga Lansia",ket:"Bab 1, 6, 7, 9, 10 paling penting",bab:[0,5,6,8,9]},
@@ -256,7 +285,7 @@ function bicara(b,f,btn){
  var label=btn?btn.textContent:"Dengarkan";
  if(audioAktif){audioAktif.pause();audioAktif=null}
  if(btn){btn.disabled=true;btn.textContent="Memutar..."}
- var a=new Audio(window.location.origin+"/audio/b"+(b+1)+"-f"+(f+1)+".mp3?v=2");
+ var a=new Audio(window.location.origin+"/audio/b"+(b+1)+"-f"+(f+1)+".mp3?v=3");
  a.preload="auto";a.setAttribute("playsinline","");
  audioAktif=a;
  function selesai(){if(btn){btn.disabled=false;btn.textContent=label}if(audioAktif===a)audioAktif=null}
@@ -264,6 +293,31 @@ function bicara(b,f,btn){
  a.onerror=function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")};
  var janji=a.play();
  if(janji&&janji.catch)janji.catch(function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")});
+}
+
+function bicaraIntro(f,btn){
+ var teks=PERKENALAN[f][1].replace(/…/g,"");
+ var label=btn?btn.textContent:"Dengarkan";
+ if(audioAktif){audioAktif.pause();audioAktif=null}
+ if(btn){btn.disabled=true;btn.textContent="Memutar..."}
+ var a=new Audio(window.location.origin+"/audio/intro-"+(f+1)+".mp3?v=1");
+ a.preload="auto";a.setAttribute("playsinline","");
+ audioAktif=a;
+ function selesai(){if(btn){btn.disabled=false;btn.textContent=label}if(audioAktif===a)audioAktif=null}
+ a.onended=selesai;
+ a.onerror=function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")};
+ var janji=a.play();
+ if(janji&&janji.catch)janji.catch(function(){selesai();if(!bicaraCadangan(teks))alert("Suara gagal diputar. Cek volume HP dan koneksi internet, lalu coba lagi ya.")});
+}
+function renderPerkenalan(){
+ var isi=PERKENALAN.map(function(x,f){
+  return "<div class='frasa'><div class='arti'>"+(f+1)+". "+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div>"+
+  "<div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div>"+
+  "<div class='aksi'><button class='dengar' onclick='bicaraIntro("+f+",this)'>Dengarkan</button></div></div>";
+ }).join("");
+ el("daftarPerkenalan").innerHTML="<div class='bab sorot buka' id='babPerkenalan'>"+
+ "<button onclick=\"el('babPerkenalan').classList.toggle('buka')\"><span>★ Perkenalan Diri Ella (paling utama)</span></button>"+
+ "<div class='isi'><p class='sub'>Naskah perkenalan diri Ella, sesuai catatan hafalannya. Bagian titik-titik diisi sendiri ya.</p>"+isi+"</div></div>";
 }
 function frasaHTML(b,f){
  var x=BAB[b].frasa[f];
@@ -306,6 +360,10 @@ function renderProgres(){
 function cari(){
  var q=el("cari").value.trim().toLowerCase(),out=[];
  if(q.length<2){el("hasilCari").innerHTML="<p class='sub'>Ketik minimal 2 huruf.</p>";return}
+ PERKENALAN.forEach(function(x,f){
+  if((x[0]+" "+x[1]+" "+x[2]).toLowerCase().indexOf(q)>=0)
+   out.push("<div class='frasa'><div class='arti'>"+esc(x[0])+"</div><div class='han'>"+esc(x[1])+"</div><div class='pin'>"+esc(x[2])+"</div><div class='baca'>dibaca kira-kira: "+esc(x[3])+"</div><div class='aksi'><button class='dengar' onclick='bicaraIntro("+f+",this)'>Dengarkan</button></div></div>");
+ });
  BAB.forEach(function(bab,b){bab.frasa.forEach(function(x,f){
   if((x[0]+" "+x[1]+" "+x[2]).toLowerCase().indexOf(q)>=0)out.push(frasaHTML(b,f));
  })});
@@ -361,7 +419,7 @@ function pindah(id){
  if(id==="hafalan")siapHafalan();
 }
 document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){pindah(b.dataset.t)}});
-renderJalur();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
+renderJalur();renderPerkenalan();renderBab();renderDarurat();siapHafalan();soalBaru();cari();
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
